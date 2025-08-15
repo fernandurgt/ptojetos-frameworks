@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br" ng-app="menuApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu Hambúrguer com Angular</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body ng-controller="MenuController">
+  <header>
+    <div class="logo">MeuSite</div>
+    <div class="menu-toggle" ng-click="menuOpen=!menuOpen">☰</div>
+    <nav ng-class="{'show':menuOpen}">
+      <a href="#">Início</a>
+      <a href="#">Serviços</a>
+      <a href="#">Sobre</a>
+      <a href="#">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card" ng-repeat="item in cards">
+      <img ng-src="{{item.img}}" alt="{{item.title}}" />
+      <h2>{{item.title}}</h2>
+      <p>{{item.desc}}</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 - Todos os direitos reservados</p>
+  </footer>
+</body>
+</html>

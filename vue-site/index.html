@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu Hambúrguer com Vue</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="logo">MeuSite</div>
+      <div class="menu-toggle" @click="menuOpen = !menuOpen">☰</div>
+      <nav :class="{show: menuOpen}">
+        <a href="#">Início</a>
+        <a href="#">Serviços</a>
+        <a href="#">Sobre</a>
+        <a href="#">Contato</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card" v-for="(item,index) in cards" :key="index">
+        <img :src="item.img" :alt="item.title" />
+        <h2>{{item.title}}</h2>
+        <p>{{item.desc}}</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 - Todos os direitos reservados</p>
+    </footer>
+  </div>
+</body>
+</html>
